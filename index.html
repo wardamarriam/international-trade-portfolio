@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f0f4f8;
+    --ink: #0d1b2a;
+    --rust: #e05c2a;
+    --gold: #f0a500;
+    --teal: #0a7ea4;
+    --muted: #4a5568;
+    --card: #ffffff;
+    --border: #cbd5e0;
+    --hero-bg: #0d1b2a;
+    --hero-text: #f0f4f8;
+    --hero-muted: #a0b4c8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--hero-bg);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 70% at 85% 30%, rgba(10,126,164,0.25) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 60% at 10% 80%, rgba(224,92,42,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(240,165,0,0.07) 0%, transparent 70%);
+  }
+  .hero-line {
+    position: absolute; top: 0; left: 50%;
+    width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.08), transparent);
+    opacity: 1;
+  }
+  .hero-content { position: relative; max-width: 700px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(240,165,0,0.5);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+  .hero-name em { font-style: italic; color: var(--gold); }
+  .hero-intro {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #c8d8e8;
+    max-width: 540px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.6s;
+    font-weight: 300;
+  }
+  .hero-course {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.55);
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.8s;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 3rem; left: 4rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1s;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 4rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem;
+  }
+  .section-number {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--rust);
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing: -0.01em;
+  }
+
+  /* ── PROJECTS GRID ── */
+  #projects { background: var(--ink); color: var(--cream); }
+  #projects .section-header { border-color: rgba(245,240,232,0.15); }
+  #projects .section-number { color: var(--gold); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: rgba(245,240,232,0.1);
+  }
+  .project-card {
+    background: var(--ink);
+    padding: 2.5rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    border: 1px solid rgba(245,240,232,0.08);
+  }
+  .project-card:hover { background: #231f18; }
+  .project-card:hover .project-arrow { transform: translate(4px,-4px); }
+  .card-num {
+    font-size: 0.7rem; letter-spacing: 0.15em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 1.5rem; display: block;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; line-height: 1.3;
+    margin-bottom: 0.8rem;
+  }
+  .card-concept {
+    font-size: 0.82rem; color: rgba(245,240,232,0.5);
+    line-height: 1.5; margin-bottom: 2rem;
+  }
+  .card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .card-type {
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(245,240,232,0.35);
+  }
+  .project-arrow {
+    font-size: 1.1rem; color: var(--gold);
+    transition: transform 0.2s;
+  }
+
+  /* ── PROJECT PAGES ── */
+  .project-page {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin: 0 4rem 4rem;
+    padding: 4rem;
+    animation: fadeUp 0.4s ease;
+  }
+  .project-page.active { display: block; }
+  .pp-back {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); cursor: pointer;
+    background: none; border: none;
+    margin-bottom: 2.5rem; padding: 0;
+    transition: color 0.2s;
+  }
+  .pp-back:hover { color: var(--rust); }
+  .pp-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2rem; margin-bottom: 2.5rem;
+  }
+  .pp-num {
+    font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--rust);
+    margin-bottom: 0.6rem; display: block;
+  }
+  .pp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; margin-bottom: 0.5rem;
+  }
+  .pp-subtitle { color: var(--muted); font-size: 0.95rem; }
+
+  .pp-section { margin-bottom: 3rem; }
+  .pp-section-label {
+    font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--rust);
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem;
+  }
+  .pp-section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .pp-section p {
+    font-size: 0.95rem; line-height: 1.75; color: #3a322a;
+    margin-bottom: 0.8rem;
+  }
+
+  /* Demo box */
+  .demo-box {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem;
+    text-align: center;
+  }
+  .demo-placeholder {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  .demo-hint {
+    font-size: 0.8rem; color: var(--border);
+    border: 1px dashed var(--border);
+    padding: 1rem;
+    border-radius: 2px;
+  }
+
+  /* Evidence box */
+  .evidence-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .evidence-item {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+    min-height: 120px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0.5rem;
+  }
+  .evidence-icon { font-size: 1.5rem; }
+
+  /* Learn grid */
+  .learn-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .learn-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.5rem;
+  }
+  .learn-card-label {
+    font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--rust);
+    margin-bottom: 0.6rem;
+  }
+  .learn-card p { font-size: 0.88rem; line-height: 1.6; color: #3a322a; }
+
+  /* ── REFLECTION ── */
+  #reflection { background: #fdfaf4; }
+  .reflection-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .reflection-item {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    background: var(--card);
+  }
+  .reflection-q {
+    font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--rust);
+    margin-bottom: 0.8rem;
+  }
+  .reflection-a {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem; line-height: 1.65;
+    color: var(--ink);
+  }
+  .reflection-full {
+    grid-column: 1 / -1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(245,240,232,0.4);
+    padding: 2.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; letter-spacing: 0.05em;
+  }
+  footer span { color: rgba(245,240,232,0.6); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    section { padding: 4rem 1.5rem; }
+    #home { padding: 7rem 1.5rem 4rem; }
+    .hero-scroll { left: 1.5rem; }
+    .project-page { margin: 0 1.5rem 3rem; padding: 2rem; }
+    .evidence-grid, .learn-grid { grid-template-columns: 1fr; }
+    .reflection-grid { grid-template-columns: 1fr; }
+    .reflection-full { grid-column: 1; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">Warda Marriam</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HOME ══ -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+
+  <div style="position:relative; width:100%; display:flex; align-items:center; justify-content:space-between; gap:3rem;">
+
+    <!-- LEFT: main content -->
+    <div class="hero-content" style="flex:1; max-width:620px;">
+      <span class="hero-tag">International Trade · Dong-A University</span>
+      <h1 class="hero-name">Warda<br><em>Marriam</em></h1>
+      <p class="hero-intro">
+        International Trade is the study of how countries exchange goods, services, and capital across borders — and why it matters for prosperity, policy, and people. This portfolio explores five concepts: the Gravity Model, tariff policy, autarky, factor abundance, and globalisation — each brought to life through real data, interactive tools, and original work.
+      </p>
+      <p class="hero-course">International Trade &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; Instructor: Joshua Dean</p>
+
+      <!-- stat row -->
+      <div style="display:flex; gap:2.5rem; margin-top:2.5rem; opacity:0; animation: fadeUp 0.6s ease forwards 1s;">
+        <div>
+          <div style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--gold); line-height:1;">5</div>
+          <div style="font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-top:0.2rem;">Projects</div>
+        </div>
+        <div style="width:1px; background:rgba(255,255,255,0.15);"></div>
+        <div>
+          <div style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--gold); line-height:1;">5</div>
+          <div style="font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-top:0.2rem;">Concepts</div>
+        </div>
+        <div style="width:1px; background:rgba(255,255,255,0.15);"></div>
+        <div>
+          <div style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--gold); line-height:1;">1</div>
+          <div style="font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-top:0.2rem;">Semester</div>
+        </div>
+      </div>
+
+      <!-- mini project preview pills -->
+      <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-top:2rem; opacity:0; animation: fadeUp 0.6s ease forwards 1.1s;">
+        <span onclick="openProject('p1')" style="cursor:pointer; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.2); border-radius:4px; padding:0.5rem 1rem; font-size:0.78rem; color:#e8f0f8; transition:all 0.2s;" onmouseover="this.style.background='rgba(240,165,0,0.15)';this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.background='rgba(255,255,255,0.07)';this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='#e8f0f8'">01 · Ridiculous Tariffs</span>
+        <span onclick="openProject('p2')" style="cursor:pointer; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.2); border-radius:4px; padding:0.5rem 1rem; font-size:0.78rem; color:#e8f0f8; transition:all 0.2s;" onmouseover="this.style.background='rgba(240,165,0,0.15)';this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.background='rgba(255,255,255,0.07)';this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='#e8f0f8'">02 · The Emperor's Last Advisor</span>
+        <span onclick="openProject('p3')" style="cursor:pointer; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.2); border-radius:4px; padding:0.5rem 1rem; font-size:0.78rem; color:#e8f0f8; transition:all 0.2s;" onmouseover="this.style.background='rgba(240,165,0,0.15)';this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.background='rgba(255,255,255,0.07)';this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='#e8f0f8'">03 · Gravity Model</span>
+        <span onclick="openProject('p4')" style="cursor:pointer; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.2); border-radius:4px; padding:0.5rem 1rem; font-size:0.78rem; color:#e8f0f8; transition:all 0.2s;" onmouseover="this.style.background='rgba(240,165,0,0.15)';this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.background='rgba(255,255,255,0.07)';this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='#e8f0f8'">04 · Autarky</span>
+        <span onclick="openProject('p5')" style="cursor:pointer; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.2); border-radius:4px; padding:0.5rem 1rem; font-size:0.78rem; color:#e8f0f8; transition:all 0.2s;" onmouseover="this.style.background='rgba(240,165,0,0.15)';this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.background='rgba(255,255,255,0.07)';this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='#e8f0f8'">05 · Abundant Factors</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: concept chips column -->
+    <div style="flex:0 0 auto; display:flex; flex-direction:column; gap:0.85rem; opacity:0; animation: fadeUp 0.8s ease forwards 1.2s; align-items:flex-end;">
+      <div style="font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,255,255,0.3); margin-bottom:0.3rem;">Course Concepts</div>
+      <div style="background:rgba(10,126,164,0.2); border:1px solid rgba(10,126,164,0.5); border-radius:50px; padding:0.5rem 1.2rem; font-size:0.78rem; letter-spacing:0.06em; color:#7dd3f0; white-space:nowrap;">📐 Gravity Model</div>
+      <div style="background:rgba(240,165,0,0.15); border:1px solid rgba(240,165,0,0.45); border-radius:50px; padding:0.5rem 1.2rem; font-size:0.78rem; letter-spacing:0.06em; color:var(--gold); white-space:nowrap;">💰 Tariff Policy</div>
+      <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.22); border-radius:50px; padding:0.5rem 1.2rem; font-size:0.78rem; letter-spacing:0.06em; color:#c8d8e8; white-space:nowrap;">🏰 Autarky</div>
+      <div style="background:rgba(224,92,42,0.15); border:1px solid rgba(224,92,42,0.4); border-radius:50px; padding:0.5rem 1.2rem; font-size:0.78rem; letter-spacing:0.06em; color:#f4956a; white-space:nowrap;">⚖️ Heckscher-Ohlin</div>
+      <div style="background:rgba(240,165,0,0.12); border:1px solid rgba(240,165,0,0.35); border-radius:50px; padding:0.5rem 1.2rem; font-size:0.78rem; letter-spacing:0.06em; color:var(--gold); white-space:nowrap;">🌐 Globalisation</div>
+    </div>
+
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══ -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-number">02</span>
+    <h2 class="section-title" style="color:var(--cream)">Projects</h2>
+  </div>
+
+  <div class="projects-grid">
+    <!-- CARD 1 -->
+    <a class="project-card" href="#" onclick="openProject('p1');return false;">
+      <span class="card-num">Project 01</span>
+      <h3 class="card-title">Ridiculous Tariffs — Pakistan</h3>
+      <p class="card-concept">Analysing Pakistan's 100–300% import tariff on cars and exploring how trade barriers affect consumers, competition, and economic growth.</p>
+      <div class="card-footer">
+        <span class="card-type">Written Assignment</span>
+        <span class="project-arrow">↗</span>
+      </div>
+    </a>
+    <!-- CARD 2 -->
+    <a class="project-card" href="#" onclick="openProject('p2');return false;">
+      <span class="card-num">Project 02</span>
+      <h3 class="card-title">The Emperor's Last Advisor</h3>
+      <p class="card-concept">A historical fiction story exploring globalization, tariffs, autarky, and the Gravity Model through the rise and fall of an isolated kingdom.</p>
+      <div class="card-footer">
+        <span class="card-type">Creative Writing</span>
+        <span class="project-arrow">↗</span>
+      </div>
+    </a>
+    <!-- CARD 3 -->
+    <a class="project-card" href="#" onclick="openProject('p3');return false;">
+      <span class="card-num">Project 03</span>
+      <h3 class="card-title">Gravity Model Reality Check</h3>
+      <p class="card-concept">Using GDP, distance, and real trade data to test whether the Gravity Model accurately predicts international trade volumes.</p>
+      <div class="card-footer">
+        <span class="card-type">Spreadsheet Assignment</span>
+        <span class="project-arrow">↗</span>
+      </div>
+    </a>
+    <!-- CARD 4 -->
+    <a class="project-card" href="#" onclick="openProject('p4');return false;">
+      <span class="card-num">Project 04</span>
+      <h3 class="card-title">Autarky & Extreme Protectionism</h3>
+      <p class="card-concept">A case study of North Korea as a near-autarky — examining why countries isolate themselves, what happens when they do, and how it compares to India before 1991.</p>
+      <div class="card-footer">
+        <span class="card-type">Group Assignment</span>
+        <span class="project-arrow">↗</span>
+      </div>
+    </a>
+    <!-- CARD 5 -->
+    <a class="project-card" href="#" onclick="openProject('p5');return false;">
+      <span class="card-num">Project 05</span>
+      <h3 class="card-title">Abundant Factors & Trade Patterns</h3>
+      <p class="card-concept">Using the Heckscher-Ohlin Theorem to predict which country exports which goods based on factor intensity and factor endowment — tested with real spreadsheet data.</p>
+      <div class="card-footer">
+        <span class="card-type">Spreadsheet Lab</span>
+        <span class="project-arrow">↗</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ══ PROJECT PAGES (hidden until clicked) ══ -->
+
+<!-- PROJECT 1 -->
+<div id="p1" class="project-page">
+  <button class="pp-back" onclick="closeProject('p1')">← Back to Projects</button>
+  <div class="pp-header">
+    <span class="pp-num">Project 01</span>
+    <h2 class="pp-title">Ridiculous Tariffs — Pakistan</h2>
+    <p class="pp-subtitle">Source: "Ridiculous Tariffs" Written Assignment · High Import Tariffs on Cars in Pakistan</p>
+  </div>
+
+  <!-- 1. Overview -->
+  <div class="pp-section">
+    <div class="pp-section-label">1 — Project Overview</div>
+    <p>A tariff is a tax placed by a government on imported goods. While tariffs are a standard tool of trade policy, they can sometimes be set so high that they produce more harm than good — earning the label "ridiculous." This assignment asked us to find a real-world example of an extreme tariff and critically analyse why it exists, what it does, and whether it is actually beneficial.</p>
+    <p>I chose Pakistan's import tariff on cars, which ranges from <strong>100% to 300%</strong> of a vehicle's original value. This means a car worth $20,000 internationally could cost $40,000–$80,000 in Pakistan. I analysed the government's justification for this policy, its real impact on consumers, and whether the trade-off is worth it.</p>
+    <p>This concept matters because tariffs are one of the most common — and most debated — tools in global trade policy. Understanding their true effects helps us think critically about economic decisions that affect millions of people.</p>
+  </div>
+
+  <!-- 2. Demonstration -->
+  <div class="pp-section">
+    <div class="pp-section-label">2 — Demonstration</div>
+    <div class="demo-box" style="text-align:left; padding:2rem;">
+      <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.05rem; margin-bottom:0.5rem; color:var(--ink);">Pakistan Car Tariff Calculator</p>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem;">Enter the international price of a car to see what it would cost a Pakistani consumer after the import tariff.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+        <div>
+          <label style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:0.4rem;">International Car Price (USD)</label>
+          <input id="t-price" type="number" value="20000" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:4px; background:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink);">
+        </div>
+        <div>
+          <label style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:0.4rem;">Tariff Rate (%)</label>
+          <input id="t-rate" type="number" value="150" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:4px; background:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink);">
+        </div>
+      </div>
+      <button onclick="calcTariff()" style="background:var(--rust); color:white; border:none; padding:0.7rem 2rem; border-radius:4px; font-family:'DM Sans',sans-serif; font-size:0.9rem; cursor:pointer; margin-bottom:1.2rem;">Calculate Final Price</button>
+      <div id="t-result" style="display:none;">
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;">
+          <div style="background:var(--ink); padding:1.2rem; border-radius:4px; text-align:center;">
+            <div style="font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.4rem;">Original Price</div>
+            <div id="t-original" style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--cream);"></div>
+          </div>
+          <div style="background:var(--rust); padding:1.2rem; border-radius:4px; text-align:center;">
+            <div style="font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:0.4rem;">Tariff Added</div>
+            <div id="t-tariff" style="font-family:'Playfair Display',serif; font-size:1.3rem; color:white;"></div>
+          </div>
+          <div style="background:var(--ink); padding:1.2rem; border-radius:4px; text-align:center; border:2px solid var(--gold);">
+            <div style="font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.4rem;">Consumer Pays</div>
+            <div id="t-total" style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--gold);"></div>
+          </div>
+        </div>
+        <p id="t-verdict" style="margin-top:1rem; font-size:0.85rem; color:var(--muted); font-style:italic;"></p>
+      </div>
+    </div>
+    <script>
+      function calcTariff() {
+        const price = parseFloat(document.getElementById('t-price').value);
+        const rate = parseFloat(document.getElementById('t-rate').value);
+        if (!price || !rate) return;
+        const tariffAmt = price * (rate / 100);
+        const total = price + tariffAmt;
+        const fmt = n => '$' + n.toLocaleString('en-US', {maximumFractionDigits:0});
+        document.getElementById('t-original').textContent = fmt(price);
+        document.getElementById('t-tariff').textContent = '+' + fmt(tariffAmt);
+        document.getElementById('t-total').textContent = fmt(total);
+        document.getElementById('t-result').style.display = 'block';
+        let verdict = '';
+        if (rate >= 200) verdict = '⚠️ At ' + rate + '%, this car costs ' + (rate/100).toFixed(1) + 'x its original price. Most consumers simply cannot afford this.';
+        else if (rate >= 100) verdict = '⚠️ At ' + rate + '%, the price has more than doubled. This significantly limits consumer choice.';
+        else verdict = 'At ' + rate + '%, the tariff adds a noticeable but moderate cost to the consumer.';
+        document.getElementById('t-verdict').textContent = verdict;
+      }
+    </script>
+  </div>
+
+  <!-- 3. Evidence -->
+  <div class="pp-section">
+    <div class="pp-section-label">3 — Evidence</div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.2rem;">Key arguments from my written assignment, recreated below.</p>
+
+    <!-- 3-column reasons table -->
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem;">
+      <div style="border:1px solid var(--border); border-radius:4px; overflow:hidden;">
+        <div style="background:var(--ink); padding:0.6rem 1rem;">
+          <span style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);">Why it exists</span>
+        </div>
+        <div style="padding:1rem; font-size:0.85rem; line-height:1.65; color:#3a322a;">
+          <p>• Protect domestic car manufacturers</p>
+          <p>• Reduce pressure on foreign exchange reserves</p>
+          <p>• Generate government revenue from import duties</p>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border); border-radius:4px; overflow:hidden;">
+        <div style="background:var(--rust); padding:0.6rem 1rem;">
+          <span style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:white;">Why it's harmful</span>
+        </div>
+        <div style="padding:1rem; font-size:0.85rem; line-height:1.65; color:#3a322a;">
+          <p>• Prices become unaffordable for ordinary people</p>
+          <p>• Reduces competition, lowers quality incentive</p>
+          <p>• Encourages smuggling and import scheme abuse</p>
+        </div>
+      </div>
+      <div style="border:1px solid var(--border); border-radius:4px; overflow:hidden;">
+        <div style="background:var(--ink); padding:0.6rem 1rem;">
+          <span style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);">Who it affects most</span>
+        </div>
+        <div style="padding:1rem; font-size:0.85rem; line-height:1.65; color:#3a322a;">
+          <p>• Middle-class consumers — fewer affordable options</p>
+          <p>• Local manufacturers — less pressure to innovate</p>
+          <p>• The economy — slower technological progress</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tariff rate visual bar -->
+    <div style="background:var(--cream); border:1px solid var(--border); border-radius:4px; padding:1.5rem;">
+      <p style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--rust); margin-bottom:1rem;">Pakistan Car Tariff Range vs. Global Average</p>
+      <div style="margin-bottom:0.8rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:0.3rem;"><span>Global Average Car Tariff</span><span>~7%</span></div>
+        <div style="background:var(--border); border-radius:2px; height:14px;"><div style="background:#8a7e72; width:3%; height:100%; border-radius:2px;"></div></div>
+      </div>
+      <div style="margin-bottom:0.8rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:0.3rem;"><span>Pakistan — Minimum Tariff</span><span>100%</span></div>
+        <div style="background:var(--border); border-radius:2px; height:14px;"><div style="background:var(--rust); width:33%; height:100%; border-radius:2px;"></div></div>
+      </div>
+      <div>
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:0.3rem;"><span>Pakistan — Maximum Tariff</span><span>300%</span></div>
+        <div style="background:var(--border); border-radius:2px; height:14px;"><div style="background:var(--ink); width:100%; height:100%; border-radius:2px;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. What Did I Learn -->
+  <div class="pp-section">
+    <div class="pp-section-label">4 — What Did I Learn?</div>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <div class="learn-card-label">Knowledge</div>
+        <p>I learned that tariffs are taxes on imports used by governments to protect local industries, generate revenue, and manage foreign exchange. But when set too high — like Pakistan's 100–300% on cars — they can backfire. Instead of building a strong local industry, extreme tariffs can reduce competition, freeze innovation, and price ordinary consumers out of better products.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-label">Skills</div>
+        <p>This assignment built my ability to critically analyse a real economic policy from multiple angles — not just accepting the government's justification, but also considering the consumer's perspective, market efficiency, and long-term consequences. I practised identifying trade-offs, which is a core skill in economics and business decision-making.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-label">Reflection</div>
+        <p>Before this assignment I thought tariffs were straightforwardly protective and beneficial. Afterwards, I understood they are a double-edged sword. What surprised me most was that high tariffs can actually hurt the local industry they are meant to protect — by removing the competitive pressure that drives improvement. This assignment taught me that balance is everything in economic policy.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 2 -->
+<div id="p2" class="project-page">
+  <button class="pp-back" onclick="closeProject('p2')">← Back to Projects</button>
+  <div class="pp-header">
+    <span class="pp-num">Project 02</span>
+    <h2 class="pp-title">The Emperor's Last Advisor</h2>
+    <p class="pp-subtitle">Source: Creative Writing Assignment — "I Require a Story" · Historical Fiction</p>
+  </div>
+
+  <!-- 1. Overview -->
+  <div class="pp-section">
+    <div class="pp-section-label">1 — Project Overview</div>
+    <p>This project is a creative writing assignment where we had to write an original story that demonstrated understanding of key course concepts — globalization, tariffs, autarky, and the Gravity Model. Rather than explaining these ideas through a textbook, the challenge was to bring them to life through characters, conflict, and narrative.</p>
+    <p>I wrote a historical fiction story set in a fictional isolated kingdom called <strong>Dunyapur</strong>. The story follows <strong>Hamza</strong>, a young royal advisor who must convince a stubborn king that extreme protectionism is destroying the kingdom — and that opening trade is the only path to survival. Every plot point maps directly onto a course concept: the kingdom's self-sufficiency reflects autarky, the royal court's resistance reflects tit-for-tat tariff conflict, and the flawed trade model mirrors the Gravity Model's limitations.</p>
+  </div>
+
+  <!-- 2. Demonstration -->
+  <div class="pp-section">
+    <div class="pp-section-label">2 — Demonstration</div>
+    <div style="background:var(--ink); border-radius:4px; overflow:hidden;">
+      <!-- Story concept map -->
+      <div style="padding:2rem 2rem 0;">
+        <p style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem;">Course Concepts Hidden in the Story</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:rgba(255,255,255,0.08);">
+        <div style="padding:1.5rem 2rem; background:var(--ink);">
+          <div style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem;">Autarky</div>
+          <div style="font-size:0.95rem; color:var(--cream); font-family:'Playfair Display',serif; font-style:italic; margin-bottom:0.4rem;">"The Kingdom of Dunyapur"</div>
+          <div style="font-size:0.82rem; color:rgba(245,240,232,0.55); line-height:1.6;">A completely self-sufficient state that refuses all outside trade — its walls represent extreme protectionism and isolation from the world economy.</div>
+        </div>
+        <div style="padding:1.5rem 2rem; background:var(--ink);">
+          <div style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem;">Tariffs & Trade Conflict</div>
+          <div style="font-size:0.95rem; color:var(--cream); font-family:'Playfair Display',serif; font-style:italic; margin-bottom:0.4rem;">"The Royal Court's Resistance"</div>
+          <div style="font-size:0.82rem; color:rgba(245,240,232,0.55); line-height:1.6;">The court's opposition to opening trade mirrors tit-for-tat tariff escalation — every attempt at cooperation is met with greater resistance.</div>
+        </div>
+        <div style="padding:1.5rem 2rem; background:var(--ink);">
+          <div style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem;">Gravity Model</div>
+          <div style="font-size:0.95rem; color:var(--cream); font-family:'Playfair Display',serif; font-style:italic; margin-bottom:0.4rem;">"The Flawed Advisor's Model"</div>
+          <div style="font-size:0.82rem; color:rgba(245,240,232,0.55); line-height:1.6;">The king's old advisors used a broken trade model — representing how poor predictions (A→0) lead to bad decisions and national decline.</div>
+        </div>
+        <div style="padding:1.5rem 2rem; background:var(--ink);">
+          <div style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem;">Globalization</div>
+          <div style="font-size:0.95rem; color:var(--cream); font-family:'Playfair Display',serif; font-style:italic; margin-bottom:0.4rem;">"Hamza Opens the Gates"</div>
+          <div style="font-size:0.82rem; color:rgba(245,240,232,0.55); line-height:1.6;">When Hamza convinces the king to reduce tariffs and open trade, the kingdom transforms — showing how globalization creates mutual prosperity.</div>
+        </div>
+      </div>
+      <!-- Story summary card -->
+      <div style="padding:2rem; border-top:1px solid rgba(255,255,255,0.08);">
+        <p style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">Story Summary</p>
+        <p style="font-size:0.95rem; color:rgba(245,240,232,0.8); line-height:1.8; font-family:'Playfair Display',serif; font-style:italic;">"Hamza, a young advisor in the isolated kingdom of Dunyapur, discovers that the king's trusted model for trade has been deeply flawed. As the kingdom's resources dwindle behind its walls of self-sufficiency, Hamza faces the royal court alone — armed only with evidence and conviction. Against all opposition, he persuades the king to open the gates to trade. Tariffs fall, cooperation grows, and Dunyapur flourishes once more."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Evidence -->
+  <div class="pp-section">
+    <div class="pp-section-label">3 — Evidence</div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">My original handwritten story (written in Urdu) — 3 pages covering the full narrative from Dunyapur's isolation to Hamza's victory.</p>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;">
+      <div style="background:var(--cream); border:1px solid var(--border); border-radius:4px; overflow:hidden;">
+        <div style="background:var(--ink); padding:0.5rem 0.8rem;">
+          <span style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);">Page 1 — The Kingdom</span>
+        </div>
+        <img src="IMG_2352.png" style="width:100%; display:block;">
+      </div>
+      <div style="background:var(--cream); border:1px solid var(--border); border-radius:4px; overflow:hidden;">
+        <div style="background:var(--ink); padding:0.5rem 0.8rem;">
+          <span style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);">Page 2 — The Conflict</span>
+        </div>
+        <img src="IMG_2353.png" style="width:100%; display:block;">
+      </div>
+      <div style="background:var(--cream); border:1px solid var(--border); border-radius:4px; overflow:hidden;">
+        <div style="background:var(--ink); padding:0.5rem 0.8rem;">
+          <span style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);">Page 3 — The Resolution</span>
+        </div>
+        <img src="IMG_2354.png" style="width:100%; display:block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. What Did I Learn -->
+  <div class="pp-section">
+    <div class="pp-section-label">4 — What Did I Learn?</div>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <div class="learn-card-label">Knowledge</div>
+        <p>Writing this story deepened my understanding of autarky — a state of complete self-sufficiency with no external trade. I learned that while it may seem like strength, isolation actually weakens an economy over time as resources deplete and innovation stalls. I also understood how tariffs, when used as weapons rather than policy tools, can escalate into conflict that harms both sides.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-label">Skills</div>
+        <p>This assignment pushed me to think creatively about economic concepts — translating abstract ideas like the Gravity Model constant A into a human story. I practised analytical thinking by mapping each plot point to a real concept, and communication skills by making complex trade theory accessible through narrative rather than formulas.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-label">Reflection</div>
+        <p>The most surprising thing was how naturally the concepts fit into a story. Hamza's struggle mirrors what real economists and trade advisors face — having the right data but fighting against political resistance. In the real world, countries like North Korea represent modern Dunyapurs. The story made me realise that economic decisions are never just about numbers — they are about power, trust, and courage.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 3 -->
+<div id="p3" class="project-page">
+  <button class="pp-back" onclick="closeProject('p3')">← Back to Projects</button>
+  <div class="pp-header">
+    <span class="pp-num">Project 03</span>
+    <h2 class="pp-title">Gravity Model Reality Check</h2>
+    <p class="pp-subtitle">Source: Gravity Model Spreadsheet Assignment — Pair_Data & Write_Up</p>
+  </div>
+
+  <!-- 1. Overview -->
+  <div class="pp-section">
+    <div class="pp-section-label">1 — Project Overview</div>
+    <p>The Gravity Model is one of the most well-known tools in international trade. It predicts the volume of trade between two countries based on just two factors: the size of their economies (GDP) and the distance between them. The formula is: <strong>Trade = A × (GDP_A × GDP_B) / Distance</strong>, where A is a constant that captures everything else — politics, trade agreements, culture, and borders.</p>
+    <p>In this assignment, I tested whether the model actually works by finding real trade data for 12 country pairs, calculating predicted trade volumes, and comparing them to actual figures. I then derived the real value of A for each pair and analysed which pairs fit the model well and which were anomalies — and why.</p>
+    <p>This matters because understanding what drives trade helps businesses decide where to expand, and helps governments design better trade policy.</p>
+  </div>
+
+  <!-- 2. Demonstration -->
+  <div class="pp-section">
+    <div class="pp-section-label">2 — Demonstration</div>
+    <div class="demo-box" style="text-align:left; padding: 2rem;">
+      <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.05rem; margin-bottom:1.5rem; color:var(--ink);">Try the Gravity Model Calculator</p>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem;">Enter any two countries' GDPs and the distance between them to see the predicted trade volume.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+        <div>
+          <label style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:0.4rem;">GDP of Country A ($bn)</label>
+          <input id="gm-gdpA" type="number" value="3750" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:4px; background:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink);">
+        </div>
+        <div>
+          <label style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:0.4rem;">GDP of Country B ($bn)</label>
+          <input id="gm-gdpB" type="number" value="519" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:4px; background:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink);">
+        </div>
+        <div>
+          <label style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:0.4rem;">Distance (km)</label>
+          <input id="gm-dist" type="number" value="1420" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:4px; background:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink);">
+        </div>
+        <div>
+          <label style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:0.4rem;">Constant A (use 0.0246 = avg from my data)</label>
+          <input id="gm-a" type="number" value="0.0246" step="0.0001" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:4px; background:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink);">
+        </div>
+      </div>
+      <button onclick="calcGravity()" style="background:var(--rust); color:white; border:none; padding:0.7rem 2rem; border-radius:4px; font-family:'DM Sans',sans-serif; font-size:0.9rem; cursor:pointer; letter-spacing:0.05em; margin-bottom:1.2rem;">Calculate Predicted Trade</button>
+      <div id="gm-result" style="display:none; background:var(--ink); color:var(--cream); padding:1.2rem 1.5rem; border-radius:4px;">
+        <div style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.4rem;">Predicted Trade Volume</div>
+        <div id="gm-result-val" style="font-family:'Playfair Display',serif; font-size:1.8rem;"></div>
+        <div style="font-size:0.8rem; color:rgba(245,240,232,0.5); margin-top:0.3rem;">Formula: A × (GDP_A × GDP_B) / Distance</div>
+      </div>
+    </div>
+    <script>
+      function calcGravity() {
+        const a = parseFloat(document.getElementById('gm-a').value);
+        const gdpA = parseFloat(document.getElementById('gm-gdpA').value);
+        const gdpB = parseFloat(document.getElementById('gm-gdpB').value);
+        const dist = parseFloat(document.getElementById('gm-dist').value);
+        if (!a || !gdpA || !gdpB || !dist) return;
+        const result = a * (gdpA * gdpB) / dist;
+        document.getElementById('gm-result').style.display = 'block';
+        document.getElementById('gm-result-val').textContent = '$' + result.toFixed(2) + ' billion';
+      }
+    </script>
+  </div>
+
+  <!-- 3. Evidence -->
+  <div class="pp-section">
+    <div class="pp-section-label">3 — Evidence</div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">My completed Pair_Data sheet with predicted trade, actual trade, derived A values, residuals, and model fit direction for all 12 country pairs.</p>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
+        <thead>
+          <tr style="background:var(--ink); color:var(--cream);">
+            <th style="padding:0.7rem 0.8rem; text-align:left; font-weight:500; letter-spacing:0.05em;">#</th>
+            <th style="padding:0.7rem 0.8rem; text-align:right;">GDP B ($bn)</th>
+            <th style="padding:0.7rem 0.8rem; text-align:right;">Distance (km)</th>
+            <th style="padding:0.7rem 0.8rem; text-align:right;">Predicted Trade ($bn)</th>
+            <th style="padding:0.7rem 0.8rem; text-align:right;">Actual Trade ($bn)</th>
+            <th style="padding:0.7rem 0.8rem; text-align:right;">A</th>
+            <th style="padding:0.7rem 0.8rem; text-align:right;">Residual</th>
+            <th style="padding:0.7rem 0.8rem; text-align:left;">Model Fit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 0.8rem;">1</td><td style="padding:0.6rem 0.8rem; text-align:right;">519.29</td><td style="padding:0.6rem 0.8rem; text-align:right;">1,420</td><td style="padding:0.6rem 0.8rem; text-align:right;">37.15</td><td style="padding:0.6rem 0.8rem; text-align:right;">11.32</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0075</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#c0392b;">−25.83</td><td style="padding:0.6rem 0.8rem; color:#c0392b;">Below</td></tr>
+          <tr><td style="padding:0.6rem 0.8rem;">2</td><td style="padding:0.6rem 0.8rem; text-align:right;">49.11</td><td style="padding:0.6rem 0.8rem; text-align:right;">806</td><td style="padding:0.6rem 0.8rem; text-align:right;">6.19</td><td style="padding:0.6rem 0.8rem; text-align:right;">8.55</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0340</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#27ae60;">+2.36</td><td style="padding:0.6rem 0.8rem; color:#27ae60;">Above</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 0.8rem;">3</td><td style="padding:0.6rem 0.8rem; text-align:right;">410.50</td><td style="padding:0.6rem 0.8rem; text-align:right;">689</td><td style="padding:0.6rem 0.8rem; text-align:right;">60.52</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.75</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0003</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#c0392b;">−59.77</td><td style="padding:0.6rem 0.8rem; color:#c0392b;">Below</td></tr>
+          <tr><td style="padding:0.6rem 0.8rem;">4</td><td style="padding:0.6rem 0.8rem; text-align:right;">1,550.00</td><td style="padding:0.6rem 0.8rem; text-align:right;">4,870</td><td style="padding:0.6rem 0.8rem; text-align:right;">32.33</td><td style="padding:0.6rem 0.8rem; text-align:right;">28.20</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0215</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#c0392b;">−4.13</td><td style="padding:0.6rem 0.8rem; color:#c0392b;">Below</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 0.8rem;">5</td><td style="padding:0.6rem 0.8rem; text-align:right;">300.05</td><td style="padding:0.6rem 0.8rem; text-align:right;">1,810</td><td style="padding:0.6rem 0.8rem; text-align:right;">16.84</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.48</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0007</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#c0392b;">−16.36</td><td style="padding:0.6rem 0.8rem; color:#c0392b;">Below</td></tr>
+          <tr><td style="padding:0.6rem 0.8rem;">6</td><td style="padding:0.6rem 0.8rem; text-align:right;">300.05</td><td style="padding:0.6rem 0.8rem; text-align:right;">2,270</td><td style="padding:0.6rem 0.8rem; text-align:right;">8.26</td><td style="padding:0.6rem 0.8rem; text-align:right;">14.00</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0417</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#27ae60;">+5.74</td><td style="padding:0.6rem 0.8rem; color:#27ae60;">Above</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 0.8rem;">7</td><td style="padding:0.6rem 0.8rem; text-align:right;">159.20</td><td style="padding:0.6rem 0.8rem; text-align:right;">2,790</td><td style="padding:0.6rem 0.8rem; text-align:right;">3.57</td><td style="padding:0.6rem 0.8rem; text-align:right;">10.50</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0724</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#27ae60;">+6.93</td><td style="padding:0.6rem 0.8rem; color:#27ae60;">Above</td></tr>
+          <tr><td style="padding:0.6rem 0.8rem;">8</td><td style="padding:0.6rem 0.8rem; text-align:right;">159.20</td><td style="padding:0.6rem 0.8rem; text-align:right;">1,240</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.95</td><td style="padding:0.6rem 0.8rem; text-align:right;">3.20</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0831</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#27ae60;">+2.25</td><td style="padding:0.6rem 0.8rem; color:#27ae60;">Above</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 0.8rem;">9</td><td style="padding:0.6rem 0.8rem; text-align:right;">410.50</td><td style="padding:0.6rem 0.8rem; text-align:right;">2,200</td><td style="padding:0.6rem 0.8rem; text-align:right;">2.38</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.15</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0015</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#c0392b;">−2.23</td><td style="padding:0.6rem 0.8rem; color:#c0392b;">Below</td></tr>
+          <tr><td style="padding:0.6rem 0.8rem;">10</td><td style="padding:0.6rem 0.8rem; text-align:right;">1,550.00</td><td style="padding:0.6rem 0.8rem; text-align:right;">3,790</td><td style="padding:0.6rem 0.8rem; text-align:right;">5.22</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.40</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0019</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#c0392b;">−4.82</td><td style="padding:0.6rem 0.8rem; color:#c0392b;">Below</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 0.8rem;">11</td><td style="padding:0.6rem 0.8rem; text-align:right;">410.50</td><td style="padding:0.6rem 0.8rem; text-align:right;">5,220</td><td style="padding:0.6rem 0.8rem; text-align:right;">3.00</td><td style="padding:0.6rem 0.8rem; text-align:right;">3.60</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0295</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#27ae60;">+0.60</td><td style="padding:0.6rem 0.8rem; color:#27ae60;">Above</td></tr>
+          <tr><td style="padding:0.6rem 0.8rem;">12</td><td style="padding:0.6rem 0.8rem; text-align:right;">1,130.00</td><td style="padding:0.6rem 0.8rem; text-align:right;">1,575</td><td style="padding:0.6rem 0.8rem; text-align:right;">10.27</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.45</td><td style="padding:0.6rem 0.8rem; text-align:right;">0.0011</td><td style="padding:0.6rem 0.8rem; text-align:right; color:#c0392b;">−9.82</td><td style="padding:0.6rem 0.8rem; color:#c0392b;">Below</td></tr>
+          <tr style="background:var(--ink); color:var(--gold);">
+            <td colspan="5" style="padding:0.7rem 0.8rem; font-weight:500; letter-spacing:0.05em;">Average A (used for adjusted predictions)</td>
+            <td style="padding:0.7rem 0.8rem; text-align:right; font-weight:600;">0.0246</td>
+            <td colspan="2" style="padding:0.7rem 0.8rem;"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4. What Did I Learn -->
+  <div class="pp-section">
+    <div class="pp-section-label">4 — What Did I Learn?</div>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <div class="learn-card-label">Knowledge</div>
+        <p>I learned how the Gravity Model works — that trade between two countries is proportional to their GDP sizes and inversely proportional to the distance between them. I also learned that the constant A captures real-world factors the basic formula cannot, such as political conflict, trade agreements, shared borders, and cultural ties. A value of A = 0 means a country is in complete autarky (no trade at all).</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-label">Skills</div>
+        <p>I practised using spreadsheet formulas to calculate predicted trade volumes, derive A from actual data, compute residuals, and determine model fit direction. I also developed skills in sourcing real-world trade data online (using the OEC) and interpreting the gap between a model's prediction and reality.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-label">Reflection</div>
+        <p>What surprised me most was how far off some predictions were — pairs like India–Pakistan had very low actual trade despite proximity and large GDPs, purely because of political conflict. This showed me that no model can capture everything. In the real world, this concept is used by economists and trade analysts to identify which country pairs are "undertrading" relative to their potential.</p>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem; background:var(--cream); border:1px solid var(--border); border-radius:4px; padding:1.5rem;">
+      <div style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--rust); margin-bottom:0.8rem;">Write-Up Key Findings</div>
+      <p style="font-size:0.88rem; line-height:1.7; color:#3a322a; margin-bottom:0.6rem;"><strong>Closest to model:</strong> Indonesia→Pakistan and India→Indonesia — these follow typical trade patterns with no major political barriers, driven mainly by economic size and distance.</p>
+      <p style="font-size:0.88rem; line-height:1.7; color:#3a322a; margin-bottom:0.6rem;"><strong>Farthest from model:</strong> India→Pakistan (very low trade due to political conflict) and India→Bangladesh (strong regional ties push trade above prediction).</p>
+      <p style="font-size:0.88rem; line-height:1.7; color:#3a322a;"><strong>What A really captures:</strong> politics, trade agreements, culture, and shared borders. A better model would break A into: Trade = (GDP_A × GDP_B / Distance) × (border + trade agreements + tariffs + …)</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 4 -->
+<div id="p4" class="project-page">
+  <button class="pp-back" onclick="closeProject('p4')">← Back to Projects</button>
+  <div class="pp-header">
+    <span class="pp-num">Project 04</span>
+    <h2 class="pp-title">Autarky & Extreme Protectionism</h2>
+    <p class="pp-subtitle">Source: Autarky Group Assignment — North Korea Case Study</p>
+  </div>
+
+  <!-- 1. Overview -->
+  <div class="pp-section">
+    <div class="pp-section-label">1 — Project Overview</div>
+    <p><strong>Autarky</strong> is when a country tries to be completely self-sufficient — producing everything it needs domestically and avoiding international trade entirely. <strong>Extreme protectionism</strong> is a step below that: trade is still allowed, but buried under such high tariffs, bans, and regulations that it barely exists. Both represent the opposite extreme from globalization.</p>
+    <p>In this group assignment, we examined <strong>North Korea</strong> as a real-world near-autarky. We defined the concepts, categorised North Korea's policies, explored why these policies exist, and looked at their consequences — including the rise of black markets. We then compared North Korea to <strong>India before 1991</strong> to understand the spectrum between protectionism and autarky.</p>
+    <p>This concept matters because it shows what happens at the extreme end of trade policy — and why almost no country can truly survive in complete isolation.</p>
+  </div>
+
+  <!-- 2. Demonstration -->
+  <div class="pp-section">
+    <div class="pp-section-label">2 — Demonstration</div>
+    <div style="background:var(--ink); border-radius:4px; padding:2rem;">
+      <p style="font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:1.5rem;">Trade Openness Spectrum — Where Does Each Country Fall?</p>
+      <div style="margin-bottom:2rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:rgba(245,240,232,0.45); margin-bottom:0.6rem; letter-spacing:0.05em;">
+          <span>FULL AUTARKY (A=0)</span>
+          <span>FREE TRADE</span>
+        </div>
+        <div style="position:relative; background:rgba(255,255,255,0.08); border-radius:4px; height:12px; margin-bottom:1.5rem;">
+          <div style="position:absolute; left:0; top:0; width:100%; height:100%; background:linear-gradient(to right, #c0392b, var(--gold), #27ae60); border-radius:4px; opacity:0.6;"></div>
+        </div>
+        <!-- Countries on spectrum -->
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;">
+          <div style="background:rgba(192,57,43,0.2); border:1px solid rgba(192,57,43,0.4); border-radius:4px; padding:1.2rem;">
+            <div style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:#e74c3c; margin-bottom:0.5rem;">Near-Autarky</div>
+            <div style="font-family:'Playfair Display',serif; color:var(--cream); font-size:1rem; margin-bottom:0.4rem;">North Korea</div>
+            <div style="font-size:0.8rem; color:rgba(245,240,232,0.5); line-height:1.5;">State-controlled economy, almost no trade, survival black markets (Jangmadang), Juche ideology of self-reliance.</div>
+          </div>
+          <div style="background:rgba(212,168,83,0.15); border:1px solid rgba(212,168,83,0.35); border-radius:4px; padding:1.2rem;">
+            <div style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem;">Extreme Protectionism</div>
+            <div style="font-family:'Playfair Display',serif; color:var(--cream); font-size:1rem; margin-bottom:0.4rem;">India (pre-1991)</div>
+            <div style="font-size:0.8rem; color:rgba(245,240,232,0.5); line-height:1.5;">High tariffs and import licenses, traded but heavily restricted, opened to globalisation after 1991 reforms.</div>
+          </div>
+          <div style="background:rgba(39,174,96,0.15); border:1px solid rgba(39,174,96,0.3); border-radius:4px; padding:1.2rem;">
+            <div style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:#2ecc71; margin-bottom:0.5rem;">Open Economy</div>
+            <div style="font-family:'Playfair Display',serif; color:var(--cream); font-size:1rem; margin-bottom:0.4rem;">Singapore / UAE</div>
+            <div style="font-size:0.8rem; color:rgba(245,240,232,0.5); line-height:1.5;">Low tariffs, open borders, actively encourages international trade and foreign investment.</div>
+          </div>
+        </div>
+      </div>
+      <!-- Interactive isolaton test -->
+      <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:1.5rem;">
+        <p style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:1rem;">Is This Country Autarkic? Quick Checker</p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end;">
+          <div style="flex:1; min-width:200px;">
+            <label style="font-size:0.75rem; color:rgba(245,240,232,0.6); display:block; margin-bottom:0.4rem;">Trade as % of GDP</label>
+            <input id="ak-trade" type="number" value="2" style="width:100%; padding:0.6rem 0.8rem; border:1px solid rgba(255,255,255,0.15); border-radius:4px; background:rgba(255,255,255,0.05); color:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.9rem;">
+          </div>
+          <div style="flex:1; min-width:200px;">
+            <label style="font-size:0.75rem; color:rgba(245,240,232,0.6); display:block; margin-bottom:0.4rem;">Average Tariff Rate (%)</label>
+            <input id="ak-tariff" type="number" value="80" style="width:100%; padding:0.6rem 0.8rem; border:1px solid rgba(255,255,255,0.15); border-radius:4px; background:rgba(255,255,255,0.05); color:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.9rem;">
+          </div>
+          <button onclick="checkAutarky()" style="background:var(--gold); color:var(--ink); border:none; padding:0.7rem 1.5rem; border-radius:4px; font-family:'DM Sans',sans-serif; font-size:0.88rem; font-weight:500; cursor:pointer; white-space:nowrap;">Check</button>
+        </div>
+        <div id="ak-result" style="display:none; margin-top:1rem; padding:1rem 1.2rem; border-radius:4px; font-size:0.9rem;"></div>
+      </div>
+    </div>
+    <script>
+      function checkAutarky() {
+        const trade = parseFloat(document.getElementById('ak-trade').value);
+        const tariff = parseFloat(document.getElementById('ak-tariff').value);
+        const el = document.getElementById('ak-result');
+        el.style.display = 'block';
+        let label, color, msg;
+        if (trade < 5 && tariff > 60) {
+          label = '🔴 Near-Autarky'; color = 'rgba(192,57,43,0.25)';
+          msg = 'Very low trade participation and extreme tariffs suggest near-complete isolation — similar to North Korea.';
+        } else if (trade < 20 && tariff > 30) {
+          label = '🟡 Extreme Protectionism'; color = 'rgba(212,168,83,0.2)';
+          msg = 'Significant trade restrictions but not fully isolated — similar to India before 1991 or Pakistan today.';
+        } else if (trade >= 20 && tariff <= 30) {
+          label = '🟢 Open Economy'; color = 'rgba(39,174,96,0.15)';
+          msg = 'Active trade participation with moderate tariffs — consistent with a globalised, open economy.';
+        } else {
+          label = '🟡 Mixed Policy'; color = 'rgba(212,168,83,0.2)';
+          msg = 'Mixed signals — this country trades but uses significant barriers. Policy intent matters here.';
+        }
+        el.style.background = color;
+        el.style.border = '1px solid rgba(255,255,255,0.1)';
+        el.style.color = 'var(--cream)';
+        el.innerHTML = '<strong>' + label + '</strong><br><span style="font-size:0.83rem; opacity:0.75;">' + msg + '</span>';
+      }
+    </script>
+  </div>
+
+  <!-- 3. Evidence -->
+  <div class="pp-section">
+    <div class="pp-section-label">3 — Evidence</div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.2rem;">Key findings from the assignment, recreated as structured tables.</p>
+
+    <!-- North Korea policy table -->
+    <p style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--rust); margin-bottom:0.6rem;">North Korea's Key Policies (WHAT & WHY)</p>
+    <div style="overflow-x:auto; margin-bottom:1.5rem;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.83rem;">
+        <thead>
+          <tr style="background:var(--ink); color:var(--cream);">
+            <th style="padding:0.7rem 1rem; text-align:left; font-weight:500;">Policy</th>
+            <th style="padding:0.7rem 1rem; text-align:left; font-weight:500;">Reason Behind It</th>
+            <th style="padding:0.7rem 1rem; text-align:left; font-weight:500;">Effect on Citizens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#fff8f0;"><td style="padding:0.65rem 1rem;">Centralised state economy</td><td style="padding:0.65rem 1rem;">Political control &amp; Juche ideology</td><td style="padding:0.65rem 1rem;">No economic freedom</td></tr>
+          <tr><td style="padding:0.65rem 1rem;">Severe import/export restrictions</td><td style="padding:0.65rem 1rem;">Security &amp; self-reliance</td><td style="padding:0.65rem 1rem;">Shortages of goods</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.65rem 1rem;">Trade limited to China only</td><td style="padding:0.65rem 1rem;">International sanctions</td><td style="padding:0.65rem 1rem;">Dependency on one partner</td></tr>
+          <tr><td style="padding:0.65rem 1rem;">Bans on foreign goods &amp; media</td><td style="padding:0.65rem 1rem;">Limit foreign influence</td><td style="padding:0.65rem 1rem;">No access to technology</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.65rem 1rem;">Government food distribution</td><td style="padding:0.65rem 1rem;">Economic control</td><td style="padding:0.65rem 1rem;">Frequent food shortages</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Comparison table -->
+    <p style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--rust); margin-bottom:0.6rem;">North Korea vs. India (pre-1991) Comparison</p>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.83rem;">
+        <thead>
+          <tr style="background:var(--ink); color:var(--cream);">
+            <th style="padding:0.7rem 1rem; text-align:left; font-weight:500;">Dimension</th>
+            <th style="padding:0.7rem 1rem; text-align:left; font-weight:500;">North Korea</th>
+            <th style="padding:0.7rem 1rem; text-align:left; font-weight:500;">India (pre-1991)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#fff8f0;"><td style="padding:0.65rem 1rem;">Type</td><td style="padding:0.65rem 1rem;">Near-Autarky</td><td style="padding:0.65rem 1rem;">Extreme Protectionism</td></tr>
+          <tr><td style="padding:0.65rem 1rem;">Trade participation</td><td style="padding:0.65rem 1rem;">Almost none</td><td style="padding:0.65rem 1rem;">Restricted but present</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.65rem 1rem;">Main focus</td><td style="padding:0.65rem 1rem;">Self-isolation</td><td style="padding:0.65rem 1rem;">Protecting industries</td></tr>
+          <tr><td style="padding:0.65rem 1rem;">Black markets</td><td style="padding:0.65rem 1rem;">Large, survival-based (Jangmadang)</td><td style="padding:0.65rem 1rem;">Smaller, tax-avoidance based</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.65rem 1rem;">More extreme?</td><td style="padding:0.65rem 1rem; color:#c0392b; font-weight:500;">✔ Yes</td><td style="padding:0.65rem 1rem;">No</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 4. What Did I Learn -->
+  <div class="pp-section">
+    <div class="pp-section-label">4 — What Did I Learn?</div>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <div class="learn-card-label">Knowledge</div>
+        <p>I learned the difference between autarky and extreme protectionism — autarky is complete self-sufficiency with no trade, while protectionism allows limited trade behind high barriers. North Korea is a near-autarky due to its Juche ideology, sanctions, and state control. I also learned that when governments block trade, black markets (like North Korea's Jangmadang) inevitably emerge because people still need goods to survive.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-label">Skills</div>
+        <p>This assignment built my ability to categorise and compare economic systems using real-world examples. I practised structured analysis — breaking down a country's policies by what they are, why they exist, and what consequences they produce. Comparing North Korea to India also strengthened my ability to identify degrees of economic openness on a spectrum rather than in black-and-white terms.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-label">Reflection</div>
+        <p>What surprised me most was that North Korea's policies have succeeded politically but failed economically. The government maintained control, but citizens suffer from poverty and food shortages. This showed me that economic policy and political goals can pull in opposite directions. In the real world, this concept helps explain why sanctions against isolated regimes often hurt ordinary people more than governments.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT 5 -->
+<div id="p5" class="project-page">
+  <button class="pp-back" onclick="closeProject('p5')">← Back to Projects</button>
+  <div class="pp-header">
+    <span class="pp-num">Project 05</span>
+    <h2 class="pp-title">Abundant Factors & Trade Patterns</h2>
+    <p class="pp-subtitle">Source: Resource Abundance and Trade Patterns Lab — Student Worksheet</p>
+  </div>
+
+  <!-- 1. Overview -->
+  <div class="pp-section">
+    <div class="pp-section-label">1 — Project Overview</div>
+    <p>Why does Bangladesh export clothing while the USA exports aircraft? The answer lies in what each country has in abundance. The <strong>Heckscher-Ohlin (H-O) Theorem</strong> states that countries export goods that use their most abundant factor of production intensively. If a country has lots of labour relative to capital, it will export labour-intensive goods — and vice versa.</p>
+    <p>In this spreadsheet lab, I calculated the <strong>Labor-to-Capital Ratio (L/K)</strong> for 10 different goods, ranked them from most labour-intensive to most capital-intensive, and then used each country's factor endowment to predict which country (Home or Foreign) would export each good. Home had an L/K ratio of 5 (labour-abundant), and Foreign had an L/K ratio of 2 (capital-abundant).</p>
+    <p>This concept is fundamental to understanding the pattern of international trade — it explains not just what countries trade, but <em>why</em> they trade those specific things.</p>
+  </div>
+
+  <!-- 2. Demonstration -->
+  <div class="pp-section">
+    <div class="pp-section-label">2 — Demonstration</div>
+    <div class="demo-box" style="text-align:left; padding:2rem;">
+      <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:1.05rem; margin-bottom:0.4rem; color:var(--ink);">H-O Trade Predictor</p>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem;">Enter a good's capital and labour units, then set each country's L/K ratio to predict who exports it.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
+        <div>
+          <label style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:0.4rem;">Capital Units (K) of the Good</label>
+          <input id="ho-k" type="number" value="50" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:4px; background:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink);">
+        </div>
+        <div>
+          <label style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:0.4rem;">Labour Units (L) of the Good</label>
+          <input id="ho-l" type="number" value="50" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:4px; background:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink);">
+        </div>
+        <div>
+          <label style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:0.4rem;">Home Country L/K Ratio</label>
+          <input id="ho-home" type="number" value="5" step="0.1" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:4px; background:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink);">
+        </div>
+        <div>
+          <label style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--rust); display:block; margin-bottom:0.4rem;">Foreign Country L/K Ratio</label>
+          <input id="ho-foreign" type="number" value="2" step="0.1" style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:4px; background:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink);">
+        </div>
+      </div>
+      <button onclick="calcHO()" style="background:var(--rust); color:white; border:none; padding:0.7rem 2rem; border-radius:4px; font-family:'DM Sans',sans-serif; font-size:0.9rem; cursor:pointer; margin-bottom:1.2rem;">Predict Exporter</button>
+      <div id="ho-result" style="display:none; background:var(--ink); color:var(--cream); padding:1.4rem 1.6rem; border-radius:4px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin-bottom:1rem;">
+          <div style="text-align:center;">
+            <div style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem;">Good's L/K Ratio</div>
+            <div id="ho-ratio" style="font-family:'Playfair Display',serif; font-size:1.4rem;"></div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem;">Good Type</div>
+            <div id="ho-type" style="font-family:'Playfair Display',serif; font-size:1.4rem;"></div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem;">Predicted Exporter</div>
+            <div id="ho-exporter" style="font-family:'Playfair Display',serif; font-size:1.4rem;"></div>
+          </div>
+        </div>
+        <p id="ho-explain" style="font-size:0.82rem; color:rgba(245,240,232,0.6); line-height:1.6;"></p>
+      </div>
+    </div>
+    <script>
+      function calcHO() {
+        const k = parseFloat(document.getElementById('ho-k').value);
+        const l = parseFloat(document.getElementById('ho-l').value);
+        const homeRatio = parseFloat(document.getElementById('ho-home').value);
+        const foreignRatio = parseFloat(document.getElementById('ho-foreign').value);
+        if (!k || !l) return;
+        const goodRatio = (l / k).toFixed(2);
+        const isLaborIntensive = goodRatio > 1;
+        const type = isLaborIntensive ? 'Labor-Intensive' : 'Capital-Intensive';
+        let exporter, explain;
+        if (homeRatio > foreignRatio) {
+          exporter = isLaborIntensive ? 'Home' : 'Foreign';
+          explain = isLaborIntensive
+            ? 'Home is labor-abundant (L/K = ' + homeRatio + '), so it has a comparative advantage in labor-intensive goods. H-O predicts Home exports this.'
+            : 'Foreign is capital-abundant (L/K = ' + foreignRatio + '), so it has a comparative advantage in capital-intensive goods. H-O predicts Foreign exports this.';
+        } else {
+          exporter = isLaborIntensive ? 'Foreign' : 'Home';
+          explain = isLaborIntensive
+            ? 'Foreign is labor-abundant (L/K = ' + foreignRatio + '), so it has a comparative advantage in labor-intensive goods.'
+            : 'Home is capital-abundant (L/K = ' + homeRatio + '), so it has a comparative advantage in capital-intensive goods.';
+        }
+        document.getElementById('ho-ratio').textContent = goodRatio;
+        document.getElementById('ho-type').textContent = type;
+        document.getElementById('ho-exporter').textContent = exporter;
+        document.getElementById('ho-explain').textContent = explain;
+        document.getElementById('ho-result').style.display = 'block';
+      }
+    </script>
+  </div>
+
+  <!-- 3. Evidence -->
+  <div class="pp-section">
+    <div class="pp-section-label">3 — Evidence</div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1.2rem;">My completed spreadsheet data — all 10 goods ranked by L/K ratio with predicted exporters, plus country factor endowments.</p>
+
+    <p style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--rust); margin-bottom:0.6rem;">Step 1 — Goods Ranked by Labor-to-Capital Ratio (L/K)</p>
+    <div style="overflow-x:auto; margin-bottom:1.5rem;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.83rem;">
+        <thead>
+          <tr style="background:var(--ink); color:var(--cream);">
+            <th style="padding:0.7rem 1rem; text-align:left; font-weight:500;">Good</th>
+            <th style="padding:0.7rem 1rem; text-align:right; font-weight:500;">Capital (K)</th>
+            <th style="padding:0.7rem 1rem; text-align:right; font-weight:500;">Labour (L)</th>
+            <th style="padding:0.7rem 1rem; text-align:right; font-weight:500;">L/K Ratio</th>
+            <th style="padding:0.7rem 1rem; text-align:left; font-weight:500;">Predicted Exporter</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 1rem;">Semiconductors</td><td style="padding:0.6rem 1rem; text-align:right;">80</td><td style="padding:0.6rem 1rem; text-align:right;">20</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">0.3</td><td style="padding:0.6rem 1rem; color:#2563eb;">Foreign</td></tr>
+          <tr><td style="padding:0.6rem 1rem;">Petrodollars</td><td style="padding:0.6rem 1rem; text-align:right;">95</td><td style="padding:0.6rem 1rem; text-align:right;">5</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">0.1</td><td style="padding:0.6rem 1rem; color:#2563eb;">Foreign</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 1rem;">Luxury Watches</td><td style="padding:0.6rem 1rem; text-align:right;">60</td><td style="padding:0.6rem 1rem; text-align:right;">40</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">0.7</td><td style="padding:0.6rem 1rem; color:#2563eb;">Foreign</td></tr>
+          <tr><td style="padding:0.6rem 1rem;">Steel</td><td style="padding:0.6rem 1rem; text-align:right;">70</td><td style="padding:0.6rem 1rem; text-align:right;">30</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">0.4</td><td style="padding:0.6rem 1rem; color:#2563eb;">Foreign</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 1rem;">Smartphones</td><td style="padding:0.6rem 1rem; text-align:right;">50</td><td style="padding:0.6rem 1rem; text-align:right;">50</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">1.0</td><td style="padding:0.6rem 1rem; color:#7c3aed;">Foreign / Home</td></tr>
+          <tr><td style="padding:0.6rem 1rem;">Wheat</td><td style="padding:0.6rem 1rem; text-align:right;">40</td><td style="padding:0.6rem 1rem; text-align:right;">60</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">1.5</td><td style="padding:0.6rem 1rem; color:#c0392b;">Home</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 1rem;">Textiles</td><td style="padding:0.6rem 1rem; text-align:right;">25</td><td style="padding:0.6rem 1rem; text-align:right;">75</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">3.0</td><td style="padding:0.6rem 1rem; color:#c0392b;">Home</td></tr>
+          <tr><td style="padding:0.6rem 1rem;">Hand-sewn Apparel</td><td style="padding:0.6rem 1rem; text-align:right;">10</td><td style="padding:0.6rem 1rem; text-align:right;">90</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">9.0</td><td style="padding:0.6rem 1rem; color:#c0392b;">Home</td></tr>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 1rem;">Footwear</td><td style="padding:0.6rem 1rem; text-align:right;">20</td><td style="padding:0.6rem 1rem; text-align:right;">80</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">4.0</td><td style="padding:0.6rem 1rem; color:#c0392b;">Home</td></tr>
+          <tr><td style="padding:0.6rem 1rem;">Call Center Services</td><td style="padding:0.6rem 1rem; text-align:right;">15</td><td style="padding:0.6rem 1rem; text-align:right;">85</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">5.7</td><td style="padding:0.6rem 1rem; color:#c0392b;">Home</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--rust); margin-bottom:0.6rem;">Step 2 — Country Factor Endowments</p>
+    <div style="overflow-x:auto; margin-bottom:1.5rem;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.83rem;">
+        <thead>
+          <tr style="background:var(--ink); color:var(--cream);">
+            <th style="padding:0.7rem 1rem; text-align:left; font-weight:500;">Country</th>
+            <th style="padding:0.7rem 1rem; text-align:right; font-weight:500;">Total Capital (K)</th>
+            <th style="padding:0.7rem 1rem; text-align:right; font-weight:500;">Total Labour (L)</th>
+            <th style="padding:0.7rem 1rem; text-align:right; font-weight:500;">L/K Ratio</th>
+            <th style="padding:0.7rem 1rem; text-align:left; font-weight:500;">Classification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#fff8f0;"><td style="padding:0.6rem 1rem;">Home</td><td style="padding:0.6rem 1rem; text-align:right;">2,000</td><td style="padding:0.6rem 1rem; text-align:right;">10,000</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">5</td><td style="padding:0.6rem 1rem; color:#c0392b;">Labor-Abundant</td></tr>
+          <tr><td style="padding:0.6rem 1rem;">Foreign</td><td style="padding:0.6rem 1rem; text-align:right;">8,000</td><td style="padding:0.6rem 1rem; text-align:right;">16,000</td><td style="padding:0.6rem 1rem; text-align:right; font-weight:500;">2</td><td style="padding:0.6rem 1rem; color:#2563eb;">Capital-Abundant</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Screenshot of actual spreadsheet -->
+    <p style="font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--rust); margin-bottom:0.6rem;">Original Spreadsheet Screenshot</p>
+    <div style="border:1px solid var(--border); border-radius:4px; overflow:hidden;">
+      <img src="IMG_2385.png" style="width:100%; display:block;">
+    </div>
+  </div>
+
+  <!-- 4. What Did I Learn -->
+  <div class="pp-section">
+    <div class="pp-section-label">4 — What Did I Learn?</div>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <div class="learn-card-label">Knowledge</div>
+        <p>I learned the Heckscher-Ohlin Theorem — that countries export goods whose production uses their most abundant factor intensively. I also learned to distinguish labor-intensive from capital-intensive goods using the L/K ratio, and to classify countries as labor-abundant or capital-abundant using their total factor endowments. This explains real patterns, like why Pakistan exports textiles and the USA exports technology.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-label">Skills</div>
+        <p>I practised using spreadsheet formulas to calculate L/K ratios, sort goods from highest to lowest, and apply a theoretical model to generate predictions. This was a data-driven approach to economic theory — connecting numbers directly to trade outcomes. It also developed my ability to classify and interpret economic data rather than just calculating it.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-card-label">Reflection</div>
+        <p>What surprised me was how accurately this simple model predicted real trade patterns. Pakistan (labor-abundant) does export textiles and call centre services. The USA (capital-abundant) does export semiconductors and technology. The model is not perfect — it does not account for trade agreements or technology transfers — but it captures a powerful underlying truth about why countries specialise the way they do.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REFLECTION ══ -->
+<section id="reflection">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Final Reflection</h2>
+  </div>
+  <div class="reflection-grid">
+
+    <div class="reflection-item">
+      <div class="reflection-q">Most Interesting Project</div>
+      <p class="reflection-a">"The Emperor's Last Advisor was the most interesting project for me. Writing a story that wove together globalization, tariffs, autarky, and the Gravity Model made me realise how connected these concepts are. Turning economic theory into a narrative about a kingdom, an advisor, and political resistance made the ideas feel real and human — not just academic. I never expected economics to feel like storytelling."</p>
+    </div>
+
+    <div class="reflection-item">
+      <div class="reflection-q">Most Challenging Project</div>
+      <p class="reflection-a">"The Gravity Model Reality Check was the most challenging. Finding real trade data for 12 country pairs, computing the L/K ratios, deriving the actual value of A, and then making sense of the residuals required careful attention at every step. What made it hardest was that the model did not always fit — and understanding why required going beyond the numbers into politics and culture."</p>
+    </div>
+
+    <div class="reflection-item">
+      <div class="reflection-q">Most Valuable Project</div>
+      <p class="reflection-a">"The Ridiculous Tariffs assignment will be most useful to me long-term. Pakistan is my home country, and understanding why car prices are so inflated — and the real trade-offs behind that policy — gave me a lens I will carry into every future conversation about economic policy. It taught me to question not just what a policy does, but who it truly serves."</p>
+    </div>
+
+    <div class="reflection-item">
+      <div class="reflection-q">How My Understanding Changed</div>
+      <p class="reflection-a">"At the start of this course, I thought trade was simple — countries sell what they make and buy what they need. Now I understand that trade is shaped by geography, power, ideology, history, and mathematics all at once. I used to see tariffs as protective. Now I see them as double-edged. I used to think isolation was safe. Now I know it leads to stagnation. Every concept challenged something I assumed was obvious."</p>
+    </div>
+
+    <div class="reflection-item reflection-full">
+      <div class="reflection-q">Skills Developed</div>
+      <p class="reflection-a">"Across all five projects I developed a set of skills that go far beyond textbook knowledge. I learned to work with real economic data — sourcing trade figures, building spreadsheet models, and interpreting results critically. I strengthened my ability to write and communicate complex ideas clearly, both analytically and creatively. Most importantly, I developed the habit of asking 'why' — why does this policy exist, why does this model fail, why does this country trade the way it does. That critical thinking skill, more than any formula, is what I will carry forward from this course."</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Warda Marriam &nbsp;·&nbsp; International Trade Portfolio &nbsp;·&nbsp; Dong-A University</span>
+  <span>2026</span>
+</footer>
+
+<script>
+  function openProject(id) {
+    document.querySelectorAll('.project-page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById(id);
+    el.classList.add('active');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function closeProject(id) {
+    document.getElementById(id).classList.remove('active');
+    document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
